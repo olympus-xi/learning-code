@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="learning-code — รวมเว็บเรียนโค้ด แบบฝึกหัด และคู่มือภาษาไทย">
+<meta name="theme-color" content="#0a0a0a">
+<title>learning-code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface-hover: #161616;
+    --line: #242424;
+    --line-strong: #3a3a3a;
+    --text: #f2f2f2;
+    --muted: #8a8a8a;
+    --dim: #5c5c5c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Prompt", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  header { border-bottom: 1px solid var(--line); background: rgba(10,10,10,.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font-family: "Inter", sans-serif; font-weight: 600; letter-spacing: -.01em; font-size: 15px; }
+  .brand span { color: var(--dim); }
+  .gh {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: "Inter", sans-serif; font-size: 13px; font-weight: 500;
+    color: var(--muted); border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 14px; transition: color .15s, border-color .15s;
+  }
+  .gh:hover, .gh:focus-visible { color: var(--text); border-color: var(--line-strong); }
+  .gh svg { width: 15px; height: 15px; fill: currentColor; }
+
+  main { flex: 1; }
+  .hero { padding: 72px 0 48px; }
+  .eyebrow {
+    font-family: "Inter", sans-serif; font-size: 12px; font-weight: 500;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--dim);
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-family: "Inter", "Prompt", sans-serif; font-weight: 600;
+    font-size: clamp(40px, 9vw, 72px); letter-spacing: -.04em; line-height: 1.05;
+  }
+  h1 em { font-style: normal; color: var(--dim); }
+  .lead { margin-top: 20px; max-width: 560px; color: var(--muted); font-size: 17px; }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+    padding-bottom: 72px;
+  }
+  .card {
+    position: relative;
+    display: flex; flex-direction: column;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 26px 24px 22px; min-height: 210px;
+    transition: border-color .18s, background .18s, transform .18s;
+  }
+  .card:hover, .card:focus-visible { border-color: var(--line-strong); background: var(--surface-hover); transform: translateY(-2px); }
+  .card:focus-visible, .gh:focus-visible, .foot a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+  .num { font-family: "Inter", sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .14em; color: var(--dim); }
+  .tag {
+    font-family: "Inter", sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px;
+  }
+  .card h2 { font-size: 22px; font-weight: 500; letter-spacing: -.01em; line-height: 1.3; }
+  .card h2 small { display: block; font-family: "Inter", sans-serif; font-size: 13px; font-weight: 400; color: var(--dim); margin-top: 2px; letter-spacing: 0; }
+  .card p { margin-top: 10px; color: var(--muted); font-size: 14.5px; flex: 1; }
+  .go {
+    margin-top: 22px; display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14px; font-weight: 400; color: var(--text);
+  }
+  .go .arrow { transition: transform .18s; display: inline-block; }
+  .card:hover .go .arrow { transform: translateX(4px); }
+
+  footer { border-top: 1px solid var(--line); }
+  .foot {
+    display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between;
+    padding: 22px 0; font-size: 13px; color: var(--dim);
+  }
+  .foot a { color: var(--muted); }
+  .foot a:hover { color: var(--text); }
+
+  @media (max-width: 640px) {
+    .hero { padding: 48px 0 32px; }
+    .grid { grid-template-columns: 1fr; padding-bottom: 48px; }
+    .card { min-height: 0; }
+    .top { margin-bottom: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./">learning<span>-</span>code</a>
+    <a class="gh" href="https://github.com/olympus-xi/learning-code" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.64c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Learn · Practice · Reference</p>
+    <h1>learning<em>-</em>code</h1>
+    <p class="lead">รวมเว็บเรียนโค้ด แบบฝึกหัด และคู่มือภาษาไทย ไว้ในที่เดียว เลือกส่วนที่อยากเริ่มได้เลย</p>
+  </section>
+
+  <section class="grid" aria-label="เนื้อหาทั้งหมด">
+    <a class="card" href="./python-web/">
+      <div class="top"><span class="num">01</span><span class="tag">Web</span></div>
+      <h2>Python Web<small>เว็บเรียน Python แบบโต้ตอบ</small></h2>
+      <p>เรียน Python สำหรับผู้เริ่มต้น 7 เฟส ตั้งแต่ตัวแปรจนถึง OOP มีสารบัญ ค้นหา และติดตามความคืบหน้า</p>
+      <span class="go">เปิดเว็บ <span class="arrow" aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="card" href="./learnhtml5/">
+      <div class="top"><span class="num">02</span><span class="tag">Web</span></div>
+      <h2>Learn HTML5<small>คอร์ส HTML5 แบบโต้ตอบ</small></h2>
+      <p>เว็บสอน HTML5 ภาษาไทย 16 บท ตั้งแต่พื้นฐาน โครงสร้าง ฟอร์ม ไปจนถึงแนวปฏิบัติที่ดี</p>
+      <span class="go">เปิดเว็บ <span class="arrow" aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="card" href="https://github.com/olympus-xi/learning-code/tree/main/python-lessons">
+      <div class="top"><span class="num">03</span><span class="tag">Markdown</span></div>
+      <h2>Python Lessons<small>บทเรียนและแบบฝึกหัด Python</small></h2>
+      <p>แบบฝึกหัด Python 5 บท ตัวแปร เงื่อนไขและลูป list กับ dict ฟังก์ชัน และอ่านไฟล์ CSV พร้อมโค้ดตัวอย่างและคู่มือ</p>
+      <span class="go">อ่านบน GitHub <span class="arrow" aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="card" href="https://github.com/olympus-xi/learning-code/tree/main/termux-basics">
+      <div class="top"><span class="num">04</span><span class="tag">Markdown</span></div>
+      <h2>Termux Basics<small>คู่มือ Termux และ Git</small></h2>
+      <p>คู่มือภาษาไทยเรื่อง Termux, nano, vim, Python, Git, gh, chmod และแพ็กเกจที่ใช้บ่อย</p>
+      <span class="go">อ่านบน GitHub <span class="arrow" aria-hidden="true">→</span></span>
+    </a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>olympus-xi / learning-code</span>
+    <a href="https://github.com/olympus-xi/learning-code" target="_blank" rel="noopener">ดูซอร์สโค้ดบน GitHub →</a>
+  </div>
+</footer>
+</body>
+</html>
